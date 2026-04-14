@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты | АБЗ Профи</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .contacts-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 0 40px;
+            margin-bottom: 40px;
+        }
+        
+        .contacts-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .contacts-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .contact-info-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .contact-icon {
+            background-color: #f39c12;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h4 {
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        
+        .contact-form {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: #f39c12;
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: #f39c12;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #e67e22;
+        }
+        
+        .map-placeholder {
+            background-color: #34495e;
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-top: 40px;
+        }
+        
+        .map-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #f39c12;
+        }
+        
+        .specialists {
+            margin-top: 60px;
+        }
+        
+        .specialists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .specialist-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .specialist-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 3rem;
+            color: #7f8c8d;
+        }
+        
+        .specialist-name {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .specialist-position {
+            color: #f39c12;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .specialist-contact {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 992px) {
+            .contacts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .contacts-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .contact-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-industry"></i>
+                    <div class="logo-text">
+                        <h1>АБЗ Профи</h1>
+                        <p>Эксперты в асфальтобетонных технологиях</p>
+                    </div>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                        <li><a href="gosts.html"><i class="fas fa-file-contract"></i> ГОСТы асфальта</a></li>
+                        <li class="active"><a href="contacts.html"><i class="fas fa-phone-alt"></i> Контакты</a></li>
+                        <li><a href="#"><i class="fas fa-book"></i> Технологии</a></li>
+                        <li><a href="#"><i class="fas fa-calculator"></i> Калькулятор</a></li>
+                    </ul>
+                </nav>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Заголовок страницы -->
+    <section class="contacts-header">
+        <div class="container">
+            <h1>Контакты</h1>
+            <p>Свяжитесь с нами для консультаций по вопросам асфальтобетонных технологий и нормативной документации</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="contacts-container">
+            <!-- Контактная информация -->
+            <div class="contact-info-card">
+                <h2 class="section-title">Наши контакты</h2>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Адрес</h4>
+                        <p>г. Москва, ул. Дорожная, д. 15, офис 304</p>
+                        <p class="small-text">БЦ "Асфальт", 3 этаж</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Телефоны</h4>
+                        <p>+7 (495) 123-45-67 — общий отдел</p>
+                        <p>+7 (495) 987-65-43 — технические консультации</p>
+                        <p>+7 (925) 555-44-33 — мобильный (WhatsApp/Telegram)</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Электронная почта</h4>
+                        <p>info@abz-profi.ru — общие вопросы</p>
+                        <p>tech@abz-profi.ru — технические вопросы</p>
+                        <p>gost@abz-profi.ru — вопросы по нормативной документации</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Режим работы</h4>
+                        <p>Понедельник - Пятница: 9:00 - 18:00</p>
+                        <p>Суббота: 10:00 - 16:00 (только консультации)</p>
+                        <p>Воскресенье: выходной</p>
+                    </div>
+                </div>
+                
+                <div class="social-links large">
+                    <h4>Мы в соцсетях:</h4>
+                    <div>
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Форма обратной связи -->
+            <div class="contact-form">
+                <h2 class="section-title">Задать вопрос</h2>
+                <p>Заполните форму, и наши специалисты свяжутся с вами в течение рабочего дня</p>
+                
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label class="form-label">Ваше имя *</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Ваш email *</label>
+                        <input type="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Телефон</label>
+                        <input type="tel" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Тема вопроса *</label>
+                        <select class="form-control" required>
+                            <option value="">Выберите тему</option>
+                            <option>Консультация по ГОСТам</option>
+                            <option>Технология производства</option>
+                            <option>Оборудование АБЗ</option>
+                            <option>Контроль качества</option>
+                            <option>Другое</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Ваш вопрос *</label>
+                        <textarea class="form-control" required placeholder="Опишите ваш вопрос подробно..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" required>
+                            <span>Я согласен на обработку персональных данных</span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Отправить вопрос
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Карта -->
+        <div class="map-placeholder">
+            <i class="fas fa-map-marked-alt"></i>
+            <h3>Карта проезда</h3>
+            <p>г. Москва, ул. Дорожная, д. 15</p>
+            <p class="small-text">(В реальном сайте здесь будет Яндекс.Карта или Google Maps)</p>
+        </div>
+
+        <!-- Наши специалисты -->
+        <section class="specialists">
+            <h2 class="section-title">Наши эксперты</h2>
+            <p class="section-subtitle">Специалисты, готовые ответить на ваши вопросы</p>
+            
+            <div class="specialists-grid">
+                <div class="specialist-card">
+                    <div class="specialist-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="specialist-name">Иванов Алексей Петрович</h3>
+                    <p class="specialist-position">Технический директор</p>
+                    <p>Эксперт в области асфальтобетонных технологий с 15-летним опытом. Автор 20 научных публикаций.</p>
+                    <p class="specialist-contact">alexey@abz-profi.ru</p>
+                </div>
+                
+                <div class="specialist-card">
+                    <div class="specialist-avatar">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="specialist-name">Петрова Елена Владимировна</h3>
+                    <p class="specialist-position">Ведущий инженер-технолог</p>
+                    <p>Специалист по контролю качества и нормативной документации. Член технического комитета по стандартизации.</p>
+                    <p class="specialist-contact">elena@abz-profi.ru</p>
+                </div>
+                
+                <div class="specialist-card">
+                    <div class="specialist-avatar">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="specialist-name">Сидоров Михаил Иванович</h3>
+                    <p class="specialist-position">Консультант по ГОСТам</p>
+                    <p>Эксперт по нормативной документации в дорожном строительстве. 10 лет работы в Росавтодоре.</p>
+                    <p class="specialist-contact">mikhail@abz-profi.ru</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section">
+            <h2 class="section-title">Часто задаваемые вопросы</h2>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Как получить полный текст ГОСТа?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Полные тексты ГОСТов можно скачать на нашем сайте в разделе "ГОСТы асфальта". Все документы представлены в формате PDF и доступны для бесплатного скачивания.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Проводите ли вы консультации по подбору оборудования АБЗ?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, наши специалисты проводят консультации по выбору оборудования для асфальтобетонных заводов с учетом ваших потребностей и бюджета.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Как часто обновляются ГОСТы?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>ГОСТы периодически пересматриваются и обновляются. Мы отслеживаем все изменения и своевременно обновляем информацию на нашем сайте.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-industry"></i>
+                        <h3>АБЗ Профи</h3>
+                    </div>
+                    <p>Информационный портал об асфальтобетонных заводах, технологиях производства и нормативной документации.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Разделы сайта</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="gosts.html">ГОСТы асфальта</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                        <li><a href="#">Технологии производства</a></li>
+                        <li><a href="#">Калькулятор смесей</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Популярные ГОСТы</h4>
+                    <ul>
+                        <li><a href="gosts.html#gost9128">ГОСТ 9128-2013</a></li>
+                        <li><a href="gosts.html#gost31015">ГОСТ 31015-2002</a></li>
+                        <li><a href="gosts.html#gost12801">ГОСТ 12801-98</a></li>
+                        <li><a href="gosts.html#gost22245">ГОСТ 22245-90</a></li>
+                        <li><a href="gosts.html#gost30412">ГОСТ 30412-96</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> info@abz-profi.ru</li>
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Дорожная, 15</li>
+                    </ul>
+                    <p class="copyright">© 2023 АБЗ Профи. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.main-nav').classList.toggle('active');
+        });
+        
+        // Отправка формы
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо за ваш вопрос! Мы свяжемся с вами в течение рабочего дня.');
+            this.reset();
+        });
+        
+        // FAQ аккордеон
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                if(answer.style.maxHeight) {
+                    answer.style.maxHeight = null;
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

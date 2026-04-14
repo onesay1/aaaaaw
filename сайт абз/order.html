@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АБЗ-Мастер | Заказ #2457</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .order-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .order-header {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .order-title h2 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .order-status {
+            font-size: 1rem;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .status-producing {
+            background-color: #ffeaa7;
+            color: #e17055;
+        }
+        
+        .order-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .order-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: #f39c12;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #f39c12;
+        }
+        
+        .order-history {
+            grid-column: 1 / -1;
+        }
+        
+        .history-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        
+        .history-time {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .order-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: #34495e;
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: white;
+            color: #34495e;
+            border: 1px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .order-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-industry"></i>
+                <h1>АБЗ-Мастер</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Дашборд</a></li>
+                    <li class="active"><a href="order.html"><i class="fas fa-file-invoice-dollar"></i> Заказы</a></li>
+                    <li><a href="#"><i class="fas fa-clipboard-list"></i> Производство</a></li>
+                    <li><a href="#"><i class="fas fa-pallet"></i> Склад</a></li>
+                    <li><a href="#"><i class="fas fa-truck"></i> Логистика</a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> Аналитика</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Настройки</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-info">
+                <div class="avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name">Иванов А.П.</span>
+                    <span class="user-role">Диспетчер</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="order-container">
+                <div class="order-header">
+                    <div class="order-title">
+                        <h2>Заказ #2457</h2>
+                        <p>Создан: 15.05.2023 09:30 | Клиент: ООО "Дорстрой"</p>
+                    </div>
+                    <div class="order-status status-producing">В производстве</div>
+                </div>
+                
+                <div class="order-content">
+                    <div class="order-section">
+                        <h3 class="section-title"><i class="fas fa-info-circle"></i> Основная информация</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Клиент</label>
+                            <input type="text" class="form-control" value="ООО 'Дорстрой'" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Адрес доставки</label>
+                            <input type="text" class="form-control" value="г. Москва, Ленинградское шоссе, 45, стр. 2">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Тип смеси</label>
+                            <select class="form-control">
+                                <option>Асфальтобетон тип Б</option>
+                                <option>Асфальтобетон тип А</option>
+                                <option>ЩМА-16</option>
+                                <option>Песчаный асфальт</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Марка</label>
+                            <input type="text" class="form-control" value="М II">
+                        </div>
+                    </div>
+                    
+                    <div class="order-section">
+                        <h3 class="section-title"><i class="fas fa-calculator"></i> Параметры и расчет</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Вес (тонн)</label>
+                            <input type="number" class="form-control" value="150">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Дата отгрузки</label>
+                            <input type="date" class="form-control" value="2023-05-16">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Время отгрузки</label>
+                            <input type="time" class="form-control" value="09:00">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Стоимость</label>
+                            <div style="font-size: 1.5rem; font-weight: 700; color: #2c3e50;">
+                                1 275 000 ₽
+                            </div>
+                            <small style="color: #7f8c8d;">8 500 ₽/тонна × 150 тонн</small>
+                        </div>
+                    </div>
+                    
+                    <div class="order-section order-history">
+                        <h3 class="section-title"><i class="fas fa-history"></i> История изменений</h3>
+                        
+                        <div class="history-item">
+                            <div>
+                                <strong>Заказ создан</strong>
+                                <p>Диспетчер: Иванов А.П.</p>
+                            </div>
+                            <div class="history-time">15.05.2023 09:30</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div>
+                                <strong>Заказ подтвержден</strong>
+                                <p>Менеджер: Петрова Е.В.</p>
+                            </div>
+                            <div class="history-time">15.05.2023 10:15</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div>
+                                <strong>Запущен в производство</strong>
+                                <p>Начальник смены: Семенов И.Г.</p>
+                            </div>
+                            <div class="history-time">15.05.2023 11:45</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div>
+                                <strong>Изменен адрес доставки</strong>
+                                <p>Клиент запросил изменение</p>
+                            </div>
+                            <div class="history-time">15.05.2023 13:20</div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-save"></i> Сохранить изменения
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-print"></i> Печать путевого листа
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-times"></i> Отменить заказ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

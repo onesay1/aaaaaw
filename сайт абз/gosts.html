@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГОСТы асфальта | АБЗ Профи</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .gost-page-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 0 40px;
+            margin-bottom: 40px;
+        }
+        
+        .gost-page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .gost-search {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            background-color: #f39c12;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .gost-categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 10px 20px;
+            background-color: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category-btn.active {
+            background-color: #f39c12;
+            color: white;
+            border-color: #f39c12;
+        }
+        
+        .gost-detail {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .gost-detail-header {
+            border-bottom: 2px solid #f39c12;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .gost-detail-header h2 {
+            color: #2c3e50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .gost-status {
+            background-color: #2ecc71;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .gost-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        
+        .gost-table th {
+            background-color: #34495e;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .gost-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .gost-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .gost-param {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        .gost-value {
+            color: #7f8c8d;
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #34495e;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        .download-btn:hover {
+            background-color: #2c3e50;
+        }
+        
+        .requirements-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .requirements-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .requirements-list li:before {
+            content: "✓";
+            color: #2ecc71;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .gost-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .gost-page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .gost-detail-header h2 {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .gost-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-industry"></i>
+                    <div class="logo-text">
+                        <h1>АБЗ Профи</h1>
+                        <p>Эксперты в асфальтобетонных технологиях</p>
+                    </div>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                        <li class="active"><a href="gosts.html"><i class="fas fa-file-contract"></i> ГОСТы асфальта</a></li>
+                        <li><a href="contacts.html"><i class="fas fa-phone-alt"></i> Контакты</a></li>
+                        <li><a href="#"><i class="fas fa-book"></i> Технологии</a></li>
+                        <li><a href="#"><i class="fas fa-calculator"></i> Калькулятор</a></li>
+                    </ul>
+                </nav>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Заголовок страницы -->
+    <section class="gost-page-header">
+        <div class="container">
+            <h1>ГОСТы и нормативы асфальтобетона</h1>
+            <p>Полный перечень нормативных документов, регламентирующих производство и применение асфальтобетонных смесей</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Поиск ГОСТов -->
+        <section class="gost-search">
+            <h2>Поиск ГОСТов</h2>
+            <p>Найдите нужный нормативный документ по номеру или ключевым словам</p>
+            <div class="search-box">
+                <input type="text" placeholder="Например: ГОСТ 9128-2013 или 'асфальтобетонные смеси'">
+                <button><i class="fas fa-search"></i> Найти</button>
+            </div>
+            
+            <div class="gost-categories">
+                <button class="category-btn active">Все ГОСТы</button>
+                <button class="category-btn">Смеси</button>
+                <button class="category-btn">Материалы</button>
+                <button class="category-btn">Методы испытаний</button>
+                <button class="category-btn">Проектирование</button>
+                <button class="category-btn">Строительство</button>
+            </div>
+        </section>
+
+        <!-- Основные ГОСТы -->
+        <section>
+            <h2 class="section-title">Основные ГОСТы асфальтобетона</h2>
+            
+            <!-- ГОСТ 9128-2013 -->
+            <div class="gost-detail" id="gost9128">
+                <div class="gost-detail-header">
+                    <h2>ГОСТ 9128-2013 <span class="gost-status">Действующий</span></h2>
+                    <p>Смеси асфальтобетонные, полимерасфальтобетонные, асфальтобетон, полимерасфальтобетон для автомобильных дорог и аэродромов</p>
+                </div>
+                
+                <div class="gost-info">
+                    <h3><i class="fas fa-info-circle"></i> Основные положения</h3>
+                    <p>Настоящий стандарт распространяется на асфальтобетонные смеси, применяемые для устройства покрытий автомобильных дорог, аэродромов и других объектов.</p>
+                    
+                    <h3><i class="fas fa-list-ol"></i> Классификация смесей</h3>
+                    <table class="gost-table">
+                        <thead>
+                            <tr>
+                                <th>Признак классификации</th>
+                                <th>Типы</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="gost-param">По виду минеральной части</td>
+                                <td class="gost-value">Щебеночные, гравийные, песчаные</td>
+                            </tr>
+                            <tr>
+                                <td class="gost-param">По остаточной пористости</td>
+                                <td class="gost-value">Высокоплотные, плотные, пористые, высокопористые</td>
+                            </tr>
+                            <tr>
+                                <td class="gost-param">По температуре укладки</td>
+                                <td class="gost-value">Горячие, теплые, холодные</td>
+                            </tr>
+                            <tr>
+                                <td class="gost-param">По содержанию щебня</td>
+                                <td class="gost-value">А (50-60%), Б (40-50%), В (30-40%), Г (без щебня)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3><i class="fas fa-clipboard-check"></i> Требования к качеству</h3>
+                    <ul class="requirements-list">
+                        <li>Предел прочности при сжатии при 20°C: не менее 2,2 МПа</li>
+                        <li>Предел прочности при сжатии при 50°C: не менее 0,9 МПа</li>
+                        <li>Водостойкость: не менее 0,85</li>
+                        <li>Водонасыщение: не более 1,5-5,0% в зависимости от типа</li>
+                        <li>Остаточная пористость: 1,0-5,5% в зависимости от типа</li>
+                    </ul>
+                    
+                    <a href="#" class="download-btn">
+                        <i class="fas fa-download"></i> Скачать полный текст ГОСТ 9128-2013 (PDF)
+                    </a>
+                </div>
+            </div>
+
+            <!-- ГОСТ 31015-2002 -->
+            <div class="gost-detail" id="gost31015">
+                <div class="gost-detail-header">
+                    <h2>ГОСТ 31015-2002 <span class="gost-status">Действующий</span></h2>
+                    <p>Смеси асфальтобетонные и асфальтобетон щебеночно-мастичные</p>
+                </div>
+                
+                <div class="gost-info">
+                    <h3><i class="fas fa-info-circle"></i> Назначение</h3>
+                    <p>Стандарт распространяется на щебеночно-мастичные асфальтобетонные смеси (ЩМА), применяемые для устройства верхних слоев покрытий автомобильных дорог с высокой интенсивностью движения.</p>
+                    
+                    <h3><i class="fas fa-list-ol"></i> Особенности ЩМА</h3>
+                    <table class="gost-table">
+                        <thead>
+                            <tr>
+                                <th>Параметр</th>
+                                <th>Значение для ЩМА</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="gost-param">Содержание щебня</td>
+                                <td class="gost-value">70-80% от массы смеси</td>
+                            </tr>
+                            <tr>
+                                <td class="gost-param">Содержание битума</td>
+                                <td class="gost-value">6,0-7,5%</td>
+                            </tr>
+                            <tr>
+                                <td class="gost-param">Добавки стабилизирующие</td>
+                                <td class="gost-value">0,3-0,5% целлюлозные волокна</td>
+                            </tr>
+                            <tr>
+                                <td class="gost-param">Температура укладки</td>
+                                <td class="gost-value">150-170°C</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3><i class="fas fa-clipboard-check"></i> Преимущества ЩМА</h3>
+                    <ul class="requirements-list">
+                        <li>Высокая шероховатость и сцепление колес с покрытием</li>
+                        <li>Повышенная водостойкость и морозостойкость</li>
+                        <li>Стойкость к образованию колеи</li>
+                        <li>Увеличенный срок службы покрытия (на 30-40%)</li>
+                        <li>Снижение уровня шума от движения транспорта</li>
+                    </ul>
+                    
+                    <a href="#" class="download-btn">
+                        <i class="fas fa-download"></i> Скачать полный текст ГОСТ 31015-2002 (PDF)
+                    </a>
+                </div>
+            </div>
+
+            <!-- ГОСТ 12801-98 -->
+            <div class="gost-detail" id="gost12801">
+                <div class="gost-detail-header">
+                    <h2>ГОСТ 12801-98 <span class="gost-status">Действующий</span></h2>
+                    <p>Материалы на основе органических вяжущих для автомобильных дорог и аэродромов</p>
+                </div>
+                
+                <div class="gost-info">
+                    <h3><i class="fas fa-info-circle"></i> Область применения</h3>
+                    <p>Стандарт устанавливает технические требования к битумам и битумным эмульсиям, применяемым в дорожном строительстве.</p>
+                    
+                    <h3><i class="fas fa-list-ol"></i> Классификация битумов</h3>
+                    <table class="gost-table">
+                        <thead>
+                            <tr>
+                                <th>Марка битума</th>
+                                <th>Глубина проникания иглы, 0,1 мм</th>
+                                <th>Температура размягчения, °C</th>
+                                <th>Область применения</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="gost-param">БНД 40/60</td>
+                                <td class="gost-value">41-60</td>
+                                <td class="gost-value">51-60</td>
+                                <td class="gost-value">Для I и II дорожно-климатических зон</td>
+                            </tr>
+                            <tr>
+                                <td class="gost-param">БНД 60/90</td>
+                                <td class="gost-value">61-90</td>
+                                <td class="gost-value">45-55</td>
+                                <td class="gost-value">Для II и III дорожно-климатических зон</td>
+                            </tr>
+                            <tr>
+                                <td class="gost-param">БНД 90/130</td>
+                                <td class="gost-value">91-130</td>
+                                <td class="gost-value">42-52</td>
+                                <td class="gost-value">Для III и IV дорожно-климатических зон</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3><i class="fas fa-clipboard-check"></i> Требования к качеству битума</h3>
+                    <ul class="requirements-list">
+                        <li>Температура вспышки: не ниже 200°C</li>
+                        <li>Изменение температуры размягчения после прогрева: не более 8°C</li>
+                        <li>Массовая доля водорастворимых соединений: не более 0,3%</li>
+                        <li>Индекс пенетрации: от -2,0 до +2,0</li>
+                        <li>Температура хрупкости: не выше -15°C для БНД 60/90</li>
+                    </ul>
+                    
+                    <a href="#" class="download-btn">
+                        <i class="fas fa-download"></i> Скачать полный текст ГОСТ 12801-98 (PDF)
+                    </a>
+                </div>
+            </div>
+
+            <!-- Другие ГОСТы (кратко) -->
+            <div class="other-gosts">
+                <h3 class="section-title">Другие важные ГОСТы</h3>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h4>ГОСТ 22245-90</h4>
+                        <p>Битумы нефтяные дорожные вязкие. Технические условия.</p>
+                        <a href="#" class="small-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4>ГОСТ 30412-96</h4>
+                        <p>Дороги автомобильные и аэродромы. Методы измерения неровностей.</p>
+                        <a href="#" class="small-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4>ГОСТ 30413-96</h4>
+                        <p>Дороги автомобильные. Метод определения сцепления колеса с покрытием.</p>
+                        <a href="#" class="small-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4>ГОСТ 31016-2002</h4>
+                        <p>Смеси щебеночно-песчаные и покрытия автомобильных дорог.</p>
+                        <a href="#" class="small-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Навигация по ГОСТам -->
+            <div class="gost-navigation">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-arrow-left"></i> Вернуться на главную
+                </a>
+                <a href="contacts.html" class="nav-link">
+                    Контакты для консультаций <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-industry"></i>
+                        <h3>АБЗ Профи</h3>
+                    </div>
+                    <p>Информационный портал об асфальтобетонных заводах, технологиях производства и нормативной документации.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Разделы сайта</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="gosts.html">ГОСТы асфальта</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                        <li><a href="#">Технологии производства</a></li>
+                        <li><a href="#">Калькулятор смесей</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Популярные ГОСТы</h4>
+                    <ul>
+                        <li><a href="gosts.html#gost9128">ГОСТ 9128-2013</a></li>
+                        <li><a href="gosts.html#gost31015">ГОСТ 31015-2002</a></li>
+                        <li><a href="gosts.html#gost12801">ГОСТ 12801-98</a></li>
+                        <li><a href="gosts.html#gost22245">ГОСТ 22245-90</a></li>
+                        <li><a href="gosts.html#gost30412">ГОСТ 30412-96</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> info@abz-profi.ru</li>
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Дорожная, 15</li>
+                    </ul>
+                    <p class="copyright">© 2023 АБЗ Профи. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.main-nav').classList.toggle('active');
+        });
+        
+        // Фильтрация по категориям
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Здесь можно добавить логику фильтрации ГОСТов
+                const category = this.textContent;
+                console.log('Выбрана категория:', category);
+            });
+        });
+        
+        // Поиск ГОСТов
+        document.querySelector('.search-box button').addEventListener('click', function() {
+            const query = document.querySelector('.search-box input').value;
+            if(query.trim()) {
+                alert('Поиск: ' + query + '\n\nВ реальном приложении здесь будет поиск по базе ГОСТов');
+            }
+        });
+    </script>
+</body>
+</html>
